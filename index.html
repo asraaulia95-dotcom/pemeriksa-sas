@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pemeriksa SAS KKA VII</title>
+<meta name="claude:search" content="Aplikasi pemeriksa jawaban ujian SAS Koding dan Kecerdasan Artifisial kelas VII. Guru memotret tiga lembar soal yang sudah dijawab siswa, lalu aplikasi menampilkan benar atau salah dan skor tiap nomor serta tiap jenis soal. Tampilan sederhana untuk HP, mirip aplikasi koreksi lembar ujian.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ee;--sf:#fff;--tx:#1d2420;--mu:#66706a;--ln:#dcd8cc;--ac:#1f6f5c;--ac2:#e3f1ec;--ok:#1d7a46;--okb:#e2f3e8;--no:#b3321f;--nob:#fbe7e3;--wr:#9a6a00;--wrb:#fdf1d3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a17;--sf:#1d2521;--tx:#e8ede9;--mu:#9aa69f;--ln:#34403a;--ac:#5fc4a8;--ac2:#1f3a32;--ok:#6fd49a;--okb:#1c3a29;--no:#ff9482;--nob:#432019;--wr:#f0c35a;--wrb:#3d3114}}
+:root[data-theme=dark]{--bg:#141a17;--sf:#1d2521;--tx:#e8ede9;--mu:#9aa69f;--ln:#34403a;--ac:#5fc4a8;--ac2:#1f3a32;--ok:#6fd49a;--okb:#1c3a29;--no:#ff9482;--nob:#432019;--wr:#f0c35a;--wrb:#3d3114}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 "Segoe UI",Roboto,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px 14px 60px}
+h1{font:700 21px/1.2 Georgia,"Times New Roman",serif;margin:4px 0 2px}
+.sub{color:var(--mu);font-size:14px;margin:0 0 12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:10px 0}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:10px;padding:12px 14px;background:var(--ac);color:#fff;font-weight:600;min-height:46px}
+.btn.alt{background:var(--ac2);color:var(--ac)}
+.btn:disabled{opacity:.45}
+.row2{display:flex;gap:8px;flex-wrap:wrap}.row2 .btn{flex:1 1 140px}
+.thumbs{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.th{position:relative;width:86px;height:112px;border-radius:8px;overflow:hidden;border:1px solid var(--ln)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:2px;right:2px;border:0;border-radius:50%;width:24px;height:24px;background:rgba(0,0,0,.65);color:#fff;line-height:1}
+#st{font-size:14px;color:var(--mu);min-height:20px;margin-top:8px}
+.warn{background:var(--wrb);color:var(--wr);border-radius:8px;padding:8px 10px;font-size:14px;margin:8px 0}
+.tot{text-align:center;padding:16px}
+.tot b{font:700 46px/1 Georgia,serif;color:var(--ac)}
+.tot span{color:var(--mu)}
+.sec h2{font-size:16px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+.sec h2 em{font-style:normal;color:var(--ac);white-space:nowrap}
+.r{display:grid;grid-template-columns:26px 1fr auto 34px;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--ln);font-size:15px}
+.r:first-of-type{border-top:0}
+.r .n{font-weight:700;color:var(--mu)}
+.r .p{text-align:right;font-weight:700}
+.r.ok .p{color:var(--ok)}.r.no .p{color:var(--no)}
+.chip{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:8px;padding:5px 10px;min-width:42px;font-weight:600}
+.ok .chip{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.no .chip{background:var(--nob);border-color:var(--no);color:var(--no)}
+.q .chip{background:var(--wrb);border-color:var(--wr);color:var(--wr)}
+.k{color:var(--mu);font-size:13px}
+.tx2{grid-column:2/-1;font-size:13px;color:var(--mu)}
+.sc{display:flex;gap:4px}.sc .chip{min-width:34px;padding:5px 8px}
+.sc .chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+details{margin:6px 0;font-size:14px}summary{cursor:pointer;color:var(--ac)}
+.stu{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:8px;margin-top:4px}
+input[type=password],input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx)}
+.hint{font-size:13px;color:var(--mu)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Pemeriksa SAS KKA kelas VII</h1>
+<p class="sub">Foto 3 lembar soal yang sudah dijawab siswa. Nama tidak dibaca dan tidak ada yang disimpan.</p>
+
+<div class="card" id="setup" hidden>
+  <div id="boxKode" hidden>
+    <b>Kode akses</b>
+    <p class="hint">Isi sekali saja. Tersimpan hanya di HP ini.</p>
+    <input type="password" id="kode" placeholder="Kode akses dari guru" autocomplete="off">
+  </div>
+  <div id="boxKey" hidden>
+    <b>Kunci API (Gemini atau Anthropic)</b>
+    <p class="hint">Dibutuhkan agar foto bisa dibaca. Tersimpan hanya di HP ini.</p>
+    <input type="password" id="apikey" placeholder="AQ... / AIza... atau sk-ant-..." autocomplete="off">
+  </div>
+</div>
+
+<div class="card">
+  <div class="row2">
+    <button class="btn" id="bCam">📷 Ambil foto</button>
+    <button class="btn alt" id="bGal">Pilih dari galeri</button>
+  </div>
+  <input type="file" id="fCam" accept="image/*" capture="environment" hidden>
+  <input type="file" id="fGal" accept="image/*" multiple hidden>
+  <div class="thumbs" id="thumbs"></div>
+  <p class="hint" id="tip">Foto satu lembar per jepretan, tegak lurus, terang, seluruh halaman masuk bingkai. Urutan bebas.</p>
+  <button class="btn" id="bGo" style="width:100%;margin-top:6px" disabled>Periksa jawaban</button>
+  <div id="st" role="status"></div>
+</div>
+
+<div id="out"></div>
+</main>
+
+<script>
+const KEY={pg:"BDCABDACDC".split(""),bs:"BSBSBSS".split(""),jd:"DFAEB".split("")};
+const OPT={pg:["A","B","C","D"],bs:["B","S"],jd:["A","B","C","D","E","F"]};
+const PTS={pg:3,bs:2,jd:2,isi:4};
+const ISI=[
+ ["Seymour Papert","pencetus konsep berpikir komputasional"],
+ ["diagram batang","bentuk penyajian untuk membandingkan jumlah peminat"],
+ ["audio","jenis konten untuk podcast"],
+ ["sopan santun","prinsip etika digital: bahasa baik dan tidak kasar"],
+ ["keseimbangan (balance)","prinsip tata letak: teks, gambar, ikon proporsional, tidak berat sebelah"]];
+const UR={
+ u1:{t:"Uraian 1",rows:["Dekomposisi","Pengenalan pola","Abstraksi","Algoritma"]},
+ u2:{t:"Uraian 2",rows:["Pengumpulan","Penyimpanan","Pengolahan","Analisis","Penyajian"]},
+ u3a:{t:"Uraian 3a",rows:["Pelanggaran 1","Pelanggaran 2"]},
+ u3b:{t:"Uraian 3b",rows:["Saran 1","Saran 2"]}};
+const RUBRIK=`Soal 1 (empat pilar berpikir komputasional untuk menyusun rencana lomba kebersihan kelas). Kunci per pilar, skor 0-2: Dekomposisi = memecah pekerjaan besar menjadi tugas kecil (menyapu, membersihkan jendela, merapikan meja, merawat tanaman). Pengenalan pola = mengamati kecenderungan kegiatan sebelumnya (bagian kelas yang selalu kotor, murid yang sering lupa piket). Abstraksi = hanya memakai informasi penting (nama, hari, tugas) dan mengabaikan detail tidak relevan. Algoritma = urutan langkah atau jadwal rotasi tugas yang sistematis, adil, jelas. Penjelasan dan contoh tepat = 2; hanya menyebut nama pilar atau penjelasan kurang tepat = 1; salah atau kosong = 0.
+Soal 2 (lima langkah pengelolaan data OSIS beserta contoh). Kunci per langkah, skor 0-2: Pengumpulan (formulir/survei), Penyimpanan (dicatat di buku data/spreadsheet), Pengolahan (mengelompokkan dan menghitung jumlah peminat), Analisis (menarik kesimpulan/pola, mis. kegiatan paling diminati), Penyajian (tabel/grafik/diagram batang). Nama langkah benar dan urutan tepat = 1; contoh sesuai konteks = 1.
+Soal 3 (Sinta: memakai foto fotografer tanpa izin, menyalin kalimat blog tanpa sumber, memasang foto teman tanpa izin). 3a: dua pelanggaran etika konten digital (contoh: melanggar hak cipta, tidak jujur/plagiat, melanggar privasi), tiap pelanggaran 0-2: benar dan disertai alasan/penjelasan = 2; benar tanpa penjelasan = 1; salah atau kosong = 0. 3b: dua saran (contoh: minta izin atau pakai gambar bebas hak cipta, cantumkan sumber, tulis ulang dengan bahasa sendiri, minta izin teman sebelum memuat fotonya), skor sama seperti 3a. Jika siswa menulis lebih dari dua, nilai dua yang terbaik.`;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let NEEDK=false,MODE="key",SAMPLE=null,LIM=null,photos=[],ans=null,grade=null,notes=[],busy=false;
+
+(async()=>{
+  try{ if(window.claude&&claude.use){ SAMPLE=await claude.use("sample"); if(SAMPLE) LIM=await SAMPLE.limits().catch(()=>null); } }catch(e){}
+  if(!SAMPLE){
+    $("setup").hidden=false;
+    let j=null; try{ const r=await fetch("/.netlify/functions/ask"); j=r.ok?await r.json():null; MODE=j&&j.ok?"fn":"key"; }catch(e){ MODE="key"; }
+    if(MODE==="fn"){ NEEDK=!!(j&&j.kode); if(!NEEDK) $("setup").hidden=true; else { $("boxKode").hidden=false; try{$("kode").value=localStorage.getItem("kd")||""}catch(e){} } }
+    else { $("boxKey").hidden=false; try{$("apikey").value=localStorage.getItem("sk")||""}catch(e){} }
+  }
+})();
+$("apikey").onchange=e=>{try{localStorage.setItem("sk",e.target.value.trim())}catch(x){}};
+$("kode").onchange=e=>{try{localStorage.setItem("kd",e.target.value.trim())}catch(x){}};
+
+$("bCam").onclick=()=>$("fCam").click();
+$("bGal").onclick=()=>$("fGal").click();
+for(const id of ["fCam","fGal"]) $(id).onchange=e=>{ for(const f of e.target.files) photos.push({f,u:URL.createObjectURL(f)}); e.target.value=""; drawThumbs(); };
+function drawThumbs(){
+  $("thumbs").innerHTML=photos.map((p,i)=>`<div class="th"><img src="${p.u}" alt="Foto ${i+1}"><button data-rm="${i}" aria-label="Hapus foto ${i+1}">×</button></div>`).join("");
+  $("bGo").disabled=!photos.length||busy;
+  $("tip").textContent=photos.length?`${photos.length} foto siap. Tambah foto jika belum 3 lembar.`:$("tip").textContent;
+}
+$("thumbs").onclick=e=>{const i=e.target.dataset.rm; if(i!=null){photos.splice(+i,1);drawThumbs();}};
+
+async function pieces(file){
+  const bm=await createImageBitmap(file,{imageOrientation:"from-image"});
+  const k=Math.min(1,2400/Math.max(bm.width,bm.height));
+  const W=Math.round(bm.width*k),H=Math.round(bm.height*k);
+  const land=W>H, out=[];
+  const spans=(LIM&&LIM.images&&LIM.images.maxCount<2)?[[0,1]]:[[0,.56],[.44,1]];
+  for(const [a,b] of spans){
+    const sx=land?Math.round(W*a):0, sw=land?Math.round(W*(b-a)):W;
+    const sy=land?0:Math.round(H*a), sh=land?H:Math.round(H*(b-a));
+    const c=document.createElement("canvas"); c.width=sw; c.height=sh;
+    const x=c.getContext("2d"); x.drawImage(bm,sx/k,sy/k,sw/k,sh/k,0,0,sw,sh);
+    out.push(await new Promise(r=>c.toBlob(r,"image/jpeg",.9)));
+  }
+  return out;
+}
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(",")[1]);f.readAsDataURL(b)});
+
+let GM=null;
+async function pickModel(key){
+  if(GM) return GM;
+  try{
+    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":key}});
+    const j=await r.json();
+    const c=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")&&/^models\/gemini-[\d.]+-flash$/.test(m.name))
+      .map(m=>m.name.replace("models/","")).sort((x,y)=>parseFloat(y.split("-")[1])-parseFloat(x.split("-")[1]));
+    if(c.length) return GM=c[0];
+  }catch(e){}
+  return GM="gemini-2.5-flash";
+}
+async function ask(prompt,blobs,tier){
+  if(SAMPLE){
+    const o={modelTier:tier||"default"}; if(blobs&&blobs.length)o.images=blobs;
+    return await SAMPLE.json(prompt,o);
+  }
+  const content=[]; for(const b of blobs||[]) content.push({type:"image",source:{type:"base64",media_type:"image/jpeg",data:await b64(b)}});
+  content.push({type:"text",text:prompt+"\nBalas hanya dengan satu objek JSON."});
+  const payload=JSON.stringify({model:"claude-sonnet-5-5",max_tokens:4000,messages:[{role:"user",content}]});
+  let r;
+  for(let n=0;n<3;n++){
+    if(MODE==="fn"){
+      const kode=($("kode").value||"").trim(); if(NEEDK&&!kode) throw {code:"nokode"};
+      r=await fetch("/.netlify/functions/ask",{method:"POST",headers:{"content-type":"application/json","x-kode":kode},body:payload});
+      if(r.status===401) throw {code:"kode"};
+    } else {
+      const key=($("apikey").value||"").trim(); if(!key) throw {code:"nokey"};
+      if(!key.startsWith("sk-ant")){
+        const gm=await pickModel(key);
+        const parts=content.map(c=>c.type==="image"?{inline_data:{mime_type:c.source.media_type,data:c.source.data}}:{text:c.text});
+        const g=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+gm+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:"application/json",temperature:0}})});
+        if(!g.ok){ if([429,503].includes(g.status)&&n<2){await new Promise(z=>setTimeout(z,4000*(n+1)));continue;} throw {code:"http",message:g.status}; }
+        const gj=await g.json(); const gt=((gj.candidates||[])[0]?.content?.parts||[]).map(x=>x.text||"").join("");
+        const i0=gt.indexOf("{"),j0=gt.lastIndexOf("}"); if(i0<0) throw {code:"invalid_json"};
+        return JSON.parse(gt.slice(i0,j0+1));
+      }
+      r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:payload});
+    }
+    if([429,502,503,504,529].includes(r.status)&&n<2){ await new Promise(z=>setTimeout(z,2500*(n+1))); continue; }
+    break;
+  }
+  if(!r.ok) throw {code:"http",message:r.status};
+  const d=await r.json(); const t=(d.content||[]).map(c=>c.text||"").join("");
+  const i=t.indexOf("{"),j=t.lastIndexOf("}"); if(i<0) throw {code:"invalid_json"};
+  return JSON.parse(t.slice(i,j+1));
+}
+
+const READ=`Kamu membaca foto lembar soal ujian siswa SMP yang dijawab dengan tulisan tangan. Gambar-gambar ini adalah bagian atas dan bawah (saling tumpang tindih) dari SATU halaman. Tugasmu hanya MENYALIN apa yang ditandai atau ditulis siswa. Jangan menilai, jangan menebak kunci, jangan membaca nama siswa.
+Bagian soal:
+- pg: Soal Pilihan Ganda nomor 1-10. Siswa menandai satu huruf A-D (dilingkari, disilang, dicentang, digarisbawahi, atau ditulis). Jika siswa mencoret satu pilihan lalu menandai yang lain, ambil jawaban akhirnya.
+- bs: Tabel Benar Salah nomor 1-7. Tanda centang ada di kolom Benar (kiri) atau Salah (kanan). Tulis "B" atau "S".
+- jodoh: Menjodohkan, kotak "Jawaban: 1 → 2 → 3 → 4 → 5 →". Siswa menulis huruf A-F di setiap nomor.
+- isian: Isian Singkat nomor 1-5. Salin tulisan siswa apa adanya.
+- uraian: Soal Uraian, kunci "1", "2", "3a", "3b". Salin seluruh tulisan siswa, apa adanya, termasuk salah ketik.
+Aturan: sertakan hanya nomor yang terlihat utuh pada gambar ini. Nomor yang terpotong di tepi gambar jangan disertakan. Nilai null jika nomor terlihat utuh tetapi tidak dijawab. Nilai "?" jika ada dua tanda atau tulisan tidak terbaca.
+Balas hanya JSON: {"pg":{"1":"B"},"bs":{"1":"B"},"jodoh":{"1":"D"},"isian":{"1":"..."},"uraian":{"1":"...","2":"...","3a":"...","3b":"..."},"catatan":"hal yang meragukan, singkat"}`;
+
+function merge(list){
+  const M={pg:"pg",bs:"bs",jodoh:"jd",isian:"isi",uraian:"ur"},o={pg:{},bs:{},jd:{},isi:{},ur:{}};
+  notes=[];
+  for(const r of list){ if(r&&r.catatan)notes.push(String(r.catatan));
+    for(const k in M){const s=(r&&r[k])||{}; for(const n in s)(o[M[k]][n]??=[]).push(s[n]);}}
+  for(const s of ["pg","bs","jd"]) for(const n in o[s]){
+    const v=[...new Set(o[s][n].map(x=>x==null?"":String(x).trim().toUpperCase()).filter(Boolean))];
+    o[s][n]=v.length==1&&OPT[s].includes(v[0])?v[0]:v.length?"?":"";
+  }
+  for(const s of ["isi","ur"]) for(const n in o[s]) o[s][n]=o[s][n].map(x=>x==null?"":String(x).trim()).sort((a,b)=>b.length-a.length)[0]||"";
+  return o;
+}
+
+async function gradeText(){
+  grade={isi:{},u1:[0,0,0,0],u2:[0,0,0,0,0],u3a:[0,0],u3b:[0,0],ket:{}};
+  const isi=ISI.map((k,i)=>({no:i+1,kunci:k[0],soal:k[1],jawaban_siswa:ans.isi[i+1]||""}));
+  const ur={u1:ans.ur["1"]||"",u2:ans.ur["2"]||"",u3a:ans.ur["3a"]||"",u3b:ans.ur["3b"]||""};
+  if(!isi.some(x=>x.jawaban_siswa)&&!Object.values(ur).some(Boolean)) return;
+  const p=`Kamu guru yang memeriksa ujian KKA kelas VII. Nilai jawaban siswa berikut secara adil berdasarkan MAKNA, bukan kecocokan kata persis. Ejaan dan salah ketik kecil dimaafkan. Jawaban kosong = skor 0.
+ISIAN SINGKAT: jawaban benar jika bermakna sama dengan kunci (sinonim atau penulisan lain diterima, mis. "Papert" untuk "Seymour Papert", "batang" untuk "diagram batang", "keseimbangan" atau "balance" untuk keseimbangan). Jawaban yang menyebut hal berbeda atau terlalu umum = salah.
+${JSON.stringify(isi)}
+URAIAN. Pedoman:
+${RUBRIK}
+Jawaban siswa uraian: ${JSON.stringify(ur)}
+Untuk u1 beri 4 angka (Dekomposisi, Pengenalan pola, Abstraksi, Algoritma). Untuk u2 beri 5 angka (Pengumpulan, Penyimpanan, Pengolahan, Analisis, Penyajian), masing-masing 0-2. Untuk u3a dan u3b beri 2 angka 0-2.
+Balas hanya JSON: {"isian":{"1":true,"2":false,"3":true,"4":true,"5":false},"u1":[2,1,0,2],"u2":[2,2,1,0,0],"u3a":[2,1],"u3b":[2,2],"ket":{"isi1":"alasan singkat","u1":"alasan singkat","u2":"...","u3a":"...","u3b":"..."}}`;
+  const g=await ask(p,[],"default");
+  const c=v=>Math.max(0,Math.min(2,Math.round(+v||0)));
+  for(let i=1;i<=5;i++) grade.isi[i]=!!(g.isian&&g.isian[i]===true);
+  for(const k of ["u1","u2","u3a","u3b"]) grade[k]=grade[k].map((_,i)=>c(g[k]&&g[k][i]));
+  grade.ket=g.ket||{};
+}
+
+$("bGo").onclick=async()=>{
+  if(busy)return; busy=true; $("bGo").disabled=true; $("out").innerHTML="";
+  try{
+    $("st").textContent="Menyiapkan foto…";
+    const sets=[]; for(const p of photos) sets.push(await pieces(p.f));
+    let done=0; $("st").textContent=`Membaca jawaban… 0/${sets.length}`;
+    const reads=await Promise.all(sets.map(b=>ask(READ,b,"default").then(r=>{done++;$("st").textContent=`Membaca jawaban… ${done}/${sets.length}`;return r;})));
+    ans=merge(reads);
+    $("st").textContent="Menilai isian dan uraian…";
+    await gradeText();
+    $("st").textContent="Selesai. Ketuk jawaban atau skor yang salah baca untuk mengoreksi.";
+    render();
+  }catch(e){ $("st").textContent=errMsg(e); }
+  busy=false; $("bGo").disabled=!photos.length;
+};
+function errMsg(e){
+  const c=e&&e.code;
+  return ({nokey:"Isi kunci API dulu.",nokode:"Isi kode akses dulu.",kode:"Kode akses salah.",not_granted:"Izin ditolak. Izinkan aplikasi memakai Claude lalu coba lagi.",rate_limited:"Terlalu sering. Tunggu sebentar lalu coba lagi.",images_unavailable:"Tampilan ini tidak bisa mengirim foto. Buka aplikasi dari tautan penuh atau pakai versi Netlify.",image_rejected:"Foto ditolak. Ambil ulang foto yang lebih kecil atau lebih jelas.",invalid_json:"Hasil bacaan tidak utuh. Tekan Periksa jawaban sekali lagi.",http:"Gagal menghubungi layanan (kode "+(e&&e.message)+"). Cek kunci API dan sinyal."})[c]||"Gagal memproses. Cek sinyal lalu coba lagi.";
+}
+
+function totals(){
+  const t={};
+  t.pg=Object.keys(KEY.pg).reduce((s,i)=>s+(ans.pg[+i+1]===KEY.pg[i]?PTS.pg:0),0);
+  t.bs=KEY.bs.reduce((s,k,i)=>s+(ans.bs[i+1]===k?PTS.bs:0),0);
+  t.jd=KEY.jd.reduce((s,k,i)=>s+(ans.jd[i+1]===k?PTS.jd:0),0);
+  t.isi=ISI.reduce((s,_,i)=>s+(grade.isi[i+1]?PTS.isi:0),0);
+  t.ur=["u1","u2","u3a","u3b"].reduce((s,k)=>s+grade[k].reduce((a,b)=>a+b,0),0);
+  t.all=t.pg+t.bs+t.jd+t.isi+t.ur; return t;
+}
+const show=(s,v)=>v==="?"?"?":v===""||v==null?"–":s==="bs"?(v==="B"?"Benar":"Salah"):v;
+
+function render(){
+  const t=totals(); let h="";
+  const miss=[]; 
+  KEY.pg.forEach((_,i)=>{if(!(i+1 in ans.pg))miss.push("PG "+(i+1))});
+  KEY.bs.forEach((_,i)=>{if(!(i+1 in ans.bs))miss.push("B/S "+(i+1))});
+  KEY.jd.forEach((_,i)=>{if(!(i+1 in ans.jd))miss.push("Jodoh "+(i+1))});
+  ISI.forEach((_,i)=>{if(!(i+1 in ans.isi))miss.push("Isian "+(i+1))});
+  ["1","2","3a","3b"].forEach(k=>{if(!(k in ans.ur))miss.push("Uraian "+k)});
+  h+=`<div class="card tot"><b>${t.all}</b><span> / 100</span></div>`;
+  if(miss.length) h+=`<div class="warn">Belum terbaca dari foto: ${esc(miss.join(", "))}. Foto ulang bagian itu dan jalankan lagi, atau isi dengan mengetuk.</div>`;
+  if(notes.length) h+=`<div class="warn">Catatan pembaca: ${esc(notes.join(" / "))}</div>`;
+  const sec=(s,title,max)=>{
+    let r=`<div class="card sec"><h2>${title}<em>${t[s]} / ${max}</em></h2>`;
+    KEY[s].forEach((k,i)=>{const v=ans[s][i+1],ok=v===k;
+      r+=`<div class="r ${ok?"ok":"no"} ${v==="?"?"q":""}"><span class="n">${i+1}</span><button class="chip" data-s="${s}" data-n="${i+1}">${show(s,v)}</button><span class="k">kunci ${s==="bs"?(k==="B"?"Benar":"Salah"):k}</span><span class="p">${ok?"+"+PTS[s]:"0"}</span></div>`;});
+    return r+"</div>";
+  };
+  h+=sec("pg","I. Pilihan Ganda",30)+sec("bs","II. Benar Salah",14)+sec("jd","III. Menjodohkan",10);
+  h+=`<div class="card sec"><h2>IV. Isian Singkat<em>${t.isi} / 20</em></h2>`;
+  ISI.forEach((k,i)=>{const ok=grade.isi[i+1],v=ans.isi[i+1];
+    h+=`<div class="r ${ok?"ok":"no"}"><span class="n">${i+1}</span><button class="chip" data-t="${i+1}">${ok?"Benar":"Salah"}</button><span class="k">${esc(v||"–")}</span><span class="p">${ok?"+4":"0"}</span><span class="tx2">kunci: ${esc(k[0])}${grade.ket["isi"+(i+1)]?" · "+esc(grade.ket["isi"+(i+1)]):""}</span></div>`;});
+  h+="</div>";
+  h+=`<div class="card sec"><h2>V. Uraian<em>${t.ur} / 26</em></h2>`;
+  [["u1","1",8],["u2","2",10],["u3a","3a",4],["u3b","3b",4]].forEach(([k,n,mx])=>{
+    const sub=grade[k].reduce((a,b)=>a+b,0);
+    h+=`<details open><summary>${UR[k].t} · ${sub} / ${mx}</summary><div class="stu">${esc(ans.ur[n]||"(tidak terbaca atau kosong)")}</div>`;
+    UR[k].rows.forEach((lb,i)=>{h+=`<div class="r"><span></span><span>${lb}</span><span class="sc">${[0,1,2].map(v=>`<button class="chip ${grade[k][i]===v?"on":""}" data-u="${k}" data-i="${i}" data-v="${v}">${v}</button>`).join("")}</span><span></span></div>`;});
+    if(grade.ket[k]) h+=`<div class="hint">${esc(grade.ket[k])}</div>`;
+    h+="</details>";
+  });
+  h+="</div>";
+  $("out").innerHTML=h;
+}
+$("out").onclick=e=>{
+  const b=e.target.closest("button"); if(!b||!ans)return; const d=b.dataset;
+  if(d.s){const o=[...OPT[d.s],""],cur=ans[d.s][d.n],i=o.indexOf(cur);ans[d.s][d.n]=o[(i+1)%o.length];}
+  else if(d.t){grade.isi[d.t]=!grade.isi[d.t];}
+  else if(d.u){grade[d.u][+d.i]=+d.v;}
+  else return;
+  const y=scrollY; render(); scrollTo(0,y);
+};
+</script>
+</body>
+</html>

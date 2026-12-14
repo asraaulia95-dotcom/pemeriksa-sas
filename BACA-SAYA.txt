@@ -1,0 +1,9 @@
+PASANG: KUNCI DISIMPAN DI NETLIFY (HP tidak pernah meminta kunci)
+1. Buat kunci BARU di https://aistudio.google.com/apikey (gratis).
+2. GitHub: buat repository baru, klik "uploading an existing file", seret SEMUA isi folder ini
+   (index.html, netlify.toml, folder netlify) lalu Commit.
+3. Netlify: Add new site > Import an existing project > GitHub > pilih repository > Deploy.
+4. Netlify: Site configuration > Environment variables, tambah:
+   GEMINI_API_KEY = kunci dari langkah 1
+   KODE_AKSES     = (opsional) kode rahasia; kosongkan jika tidak mau pakai kode
+5. Deploys > Trigger deploy > Deploy site. Selesai, buka alamat situs di HP.
